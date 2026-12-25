@@ -37,14 +37,14 @@ By default, content and applicable scope evaluations are each run independently 
 
 ### Turn-level scores
 
-Let $\mathcal{R}_t$ be the criteria applicable at turn $t$. Q's evaluation scope is $\mathcal{Q}_1=\mathcal{R}_1$ initially and $\mathcal{Q}_t=\mathcal{R}_t\cap\mathcal{R}_{t-1}$ thereafter. U uses $\mathcal{U}_t=\mathcal{R}_t\setminus\mathcal{R}_{t-1}$ from the second turn onward, including restored criteria; it is N/A at the first turn.
+Let $\mathcal{R}_t$ be the criteria applicable at turn $t$. Q's evaluation scope is $\mathcal{Q}_1=\mathcal{R}_1$ initially and $`\mathcal{Q}_t=\mathcal{R}_t\cap\mathcal{R}_{t-1}`$ thereafter. U uses $`\mathcal{U}_t=\mathcal{R}_t\setminus\mathcal{R}_{t-1}`$ from the second turn onward, including restored criteria; it is N/A at the first turn.
 
 For criterion $r_i$, let $w_i$ be its weight and $m_{t,i}=1$ for `MET` or 0 for `UNMET`. The formula below gives $Q_t$; $U_t$ uses the same formula with $\mathcal{U}_t$ in place of $\mathcal{Q}_t$:
 
 $$
-Q_t=\operatorname{clip}_{[0,1]}
+Q_t=\mathrm{clip}_{[0,1]}
 \left(\frac{\sum_{r_i\in\mathcal{Q}_t}w_i m_{t,i}}
-{\sum_{r_i\in\mathcal{Q}_t:\,w_i>0}w_i}\right).
+{\sum_{r_i\in\mathcal{Q}_t:w_i\gt 0}w_i}\right).
 $$
 
 For negative-weight criteria, `MET` indicates that the specified error occurred and subtracts credit. Scores are clipped to 0–1; if the denominator is zero, the component is N/A (`null`).
