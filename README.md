@@ -2,7 +2,7 @@
 
 **How Well Do Deep Research Agents Adapt to Evolving User Requirements?**
 
-[Dataset](dataset/evolvingresearch_eval.json) · [Leaderboard](#leaderboard) · [Evaluation guide](docs/EVALUATION_DETAILS.md)
+[Paper](https://arxiv.org/abs/2612.41016) · [Dataset](dataset/evolvingresearch_eval.json) · [Leaderboard](#leaderboard) · [Evaluation guide](docs/EVALUATION_DETAILS.md)
 
 EvolvingResearch is a **multi-turn benchmark** for evaluating how well deep research agents adapt to **evolving user requirements**. This ability is difficult to assess in single-turn benchmarks such as [DRACO](https://arxiv.org/abs/2602.11685) and [DeepResearch Bench](https://arxiv.org/abs/2506.11763), where research reports are evaluated against fixed requirements.
 
@@ -12,6 +12,7 @@ Building on DRACO’s research queries and original rubrics, EvolvingResearch co
 
 ## News
 
+- **[2026-12-25]** Our [paper](https://arxiv.org/abs/2612.41016) is now available on arXiv.
 - **[2026-12-24]** EvolvingResearch is now publicly available, including the dataset, evaluation code, and leaderboard for five frontier models.
 
 <a id="evaluation-results"></a>
@@ -158,3 +159,22 @@ EvolvingResearch builds on the research tasks and content rubrics released in [D
 ## License
 
 This project is released under the [MIT License](LICENSE). DRACO-derived materials retain their original copyright notice and license, provided in [licenses/DRACO-MIT.txt](licenses/DRACO-MIT.txt).
+
+## Citation
+
+If you use EvolvingResearch in your research, please cite our paper.
+
+```bibtex
+@misc{hu2026evolvingresearchbenchmarkdeepresearch,
+  title={{EvolvingResearch} Benchmark:
+         How Well Do Deep Research Agents Adapt to Evolving User Requirements?},
+  author={Xiangjin Hu and Shaoxiong Yang and Yibo Fan and
+          Jun Xu and Mengshu Sun and Xingyu Lu and
+          Wen Zhang and Huajun Chen and Jun Zhou},
+  year={2026},
+  eprint={2612.41016},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2612.41016},
+}
+```
