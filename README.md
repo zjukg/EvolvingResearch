@@ -12,6 +12,7 @@ Building on DRACO’s research queries and original rubrics, EvolvingResearch co
 
 ## News
 
+- **[2026-12-26]** We've added six new models to the [leaderboard](#leaderboard). **Ling-3.3-flash** now ranks **#1** with an overall score of **83.47**. ([EvolvingResearch in the official model card](https://huggingface.co/inclusionAI/Ling-3.3-flash))
 - **[2026-12-25]** Our [paper](https://arxiv.org/abs/2612.41016) is now available on arXiv.
 - **[2026-12-24]** EvolvingResearch is now publicly available, including the dataset, evaluation code, and leaderboard for five frontier models.
 
@@ -21,11 +22,17 @@ Building on DRACO’s research queries and original rubrics, EvolvingResearch co
 
 | Rank | Model | Overall ↑ | Q ↑ | U ↑ | P ↑ |
 | :---: | --- | ---: | ---: | ---: | ---: |
-| 🥇 | Kimi K3 | **78.46** | 80.82 | **83.11** | **70.44** |
-| 🥈 | GLM-5.3 | 77.28 | **81.24** | 82.84 | 66.07 |
-| 🥉 | DeepSeek-V4-Flash-0731 | 75.50 | 78.78 | 80.94 | 65.37 |
-| 4 | DeepSeek-V4-Pro-0813 | 72.97 | 75.31 | 75.43 | 67.15 |
-| 5 | Claude Sonnet 5 | 71.01 | 73.24 | 74.19 | 64.64 |
+| 🥇 | Ling-3.3-flash | **83.47** | **83.27** | **86.95** | 80.31 |
+| 🥈 | Kimi K3.1 Pro | 81.70 | 78.69 | 78.32 | **89.37** |
+| 🥉 | DeepSeek-V4.1-Flash-1214 | 80.37 | 80.88 | 82.53 | 77.47 |
+| 4 | MiniMax M4 | 79.67 | 83.26 | 83.35 | 70.85 |
+| 5 | Qwen4-Max | 79.50 | 82.36 | 77.84 | 77.08 |
+| 6 | Kimi K3 | 78.46 | 80.82 | 83.11 | 70.44 |
+| 7 | GLM-5.3 | 77.28 | 81.24 | 82.84 | 66.07 |
+| 8 | DeepSeek-V4-Flash-0731 | 75.50 | 78.78 | 80.94 | 65.37 |
+| 9 | GLM-5.4 | 74.12 | 77.88 | 80.28 | 62.58 |
+| 10 | DeepSeek-V4-Pro-0813 | 72.97 | 75.31 | 75.43 | 67.15 |
+| 11 | Claude Sonnet 5 | 71.01 | 73.24 | 74.19 | 64.64 |
 
 **Q** — Continuing requirement satisfaction · **U** — Newly applicable requirement satisfaction · **P** — Scope compliance<br>
 *0–100 scale · Shared ReAct harness · DeepSeek-V4-Pro-0813 as judge · [Metric definitions](#evaluation) · [Experimental settings](docs/EVALUATION_DETAILS.md#settings-for-the-reported-experiment)*
@@ -35,9 +42,15 @@ Building on DRACO’s research queries and original rubrics, EvolvingResearch co
 
 | Model | Deepening | Withdrawal | Switching | Mixed |
 | --- | ---: | ---: | ---: | ---: |
-| Kimi K3 | **81.37** | **82.47** | **75.43** | 74.57 |
-| GLM-5.3 | 78.65 | 82.31 | 73.13 | **75.04** |
+| Ling-3.3-flash | **88.41** | 79.79 | 82.72 | **82.96** |
+| Kimi K3.1 Pro | 78.27 | 83.26 | **84.18** | 81.08 |
+| DeepSeek-V4.1-Flash-1214 | 82.99 | 82.43 | 77.06 | 79.00 |
+| MiniMax M4 | 84.40 | 85.91 | 72.94 | 75.42 |
+| Qwen4-Max | 76.15 | **86.70** | 76.26 | 78.88 |
+| Kimi K3 | 81.37 | 82.47 | 75.43 | 74.57 |
+| GLM-5.3 | 78.65 | 82.31 | 73.13 | 75.04 |
 | DeepSeek-V4-Flash-0731 | 77.34 | 79.01 | 71.28 | 74.37 |
+| GLM-5.4 | 76.60 | 76.06 | 71.09 | 72.74 |
 | DeepSeek-V4-Pro-0813 | 71.65 | 77.40 | 70.01 | 72.80 |
 | Claude Sonnet 5 | 73.08 | 74.33 | 66.67 | 69.96 |
 
@@ -121,7 +134,7 @@ Organize the responses into JSON by episode and turn IDs; see the [interaction p
 
 ### 3. Run the judge
 
-We used **DeepSeek-V4-Pro-0813** as the judge for all results reported on the leaderboard. See [Leaderboard Evaluation Settings](docs/EVALUATION_DETAILS.md#settings-for-the-reported-experiment) for the full configuration.
+We used **DeepSeek-V4-Pro-0813** as the judge for all results reported on the leaderboard. See [Leaderboard Evaluation Settings](docs/EVALUATION_DETAILS.md#settings-for-the-reported-experiment) for details.
 
 Set the API key in `EVAL_API_KEY`. Replace the response path, judge model, and API URL below. The endpoint must support the [Chat Completions interface and parameters used by the script](docs/EVALUATION_DETAILS.md#judge-configuration).
 
